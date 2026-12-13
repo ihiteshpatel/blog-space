@@ -1,1 +1,36 @@
 <?php
+/**
+ * The main template file
+ *
+ * @package blog-space
+ */
+get_header();
+?>
+<main id="primary" class="blog-space-main site-main">
+    <div class="container">
+        <div class="content-wrapper">
+            <div class="primary-content u-flex-basis-7 u-flex-basis-7@mobile-max">
+                <?php
+                    if( have_posts() ) {
+                        if( is_home() && ! is_front_page() ) {
+                            ?>
+                            <header>
+                                <h1 class="page-title screen-reader-text"><?php echo esc_html( single_post_title( '', false ) ); ?></h1>
+                            </header>
+                            <?php
+                        }
+                        while( have_posts() ) {
+                            the_post();
+                            the_content();
+                        }
+                        the_posts_navigation();
+                    } else {
+                        echo esc_html__( 'Hello', 'blog-space' );
+                    }
+                ?>
+            </div>
+        </div>
+    </div>
+</main><!-- #main -->
+<?php
+get_footer();
