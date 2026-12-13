@@ -99,6 +99,25 @@ input[type=submit] {
       margin-inline: auto;
 }
 
+.content-wrapper {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
+      width: 100%;
+      gap: 1.25rem;
+}
+
+.content-wrapper>* {
+      min-width: 0;
+}
+
+.u-flex-basis-7 {
+      flex-basis: 70%;
+}
+
+.u-flex-basis-3 {
+      flex-basis: 30%;
+}
+
 .site-header {
       background: var(--bg-white);
       box-shadow: 0 0.313rem 0.625rem 0 rgba(50, 50, 50, .08);
