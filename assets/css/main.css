@@ -397,6 +397,90 @@ article {
       justify-content: space-between
 }
 
+/* ---------- Comments Area ---------- */
+.comments-area {
+      margin-top: 3.125rem;
+      background: var(--bg-white);
+      padding: 0.938rem;
+}
+
+.comments-area .comments-title {
+      margin-bottom: 0.625rem;
+}
+
+.comments-area .comment-respond .comment-form p,
+.comments-area .comment-respond .comment-reply-title {
+      margin-bottom: 0.625rem;
+}
+
+.comments-area .comment-respond .comment-form-comment {
+      display: flex;
+      flex-direction: column
+}
+
+.comments-area .comment-respond .comment-form-comment label {
+      margin-bottom: 0.313rem
+}
+
+.comments-area .comment-respond .comment-form-comment textarea {
+      background: #f7f7f7;
+      border: 0.063rem solid #ccc;
+      outline: none;
+      padding: 0.313rem;
+      border-radius: 0.188rem;
+}
+
+.comments-area .comment-respond input#submit {
+      background: #707070;
+      color: #fff;
+      padding: 0.625rem 1.25rem;
+      margin-left: 0;
+}
+
+.comments-area .comment-list {
+      list-style: none;
+      line-height: 1.25rem;
+}
+
+.comments-area .comment-list .comment {
+      border: 0.063rem solid rgba(0, 0, 0, .05);
+      padding: 0.625rem;
+      margin-bottom: 0.938rem;
+      border-radius: 0.5rem;
+}
+
+.comments-area .comment-list .comment .children {
+      list-style: none;
+}
+
+.comments-area .comment-list .comment-author.vcard {
+      display: flex;
+      align-items: center;
+      gap: 0.313rem;
+}
+
+.comments-area .comment-list .comment-author.vcard img {
+      border-radius: 50%;
+}
+
+.comments-area .comment-list .comment-author.vcard a {
+      text-transform: capitalize;
+}
+
+.comments-area .comment-list .comment-meta,
+.comments-area .comment-list .reply {
+      margin: 0.625rem 0;
+}
+
+.comments-area .comment-list pre {
+      white-space: pre-wrap;
+}
+
+.comments-area .comment-list ol,
+.comments-area .comment-list ul {
+      padding-left: 0.938rem;
+}
+
 /* ---------- Sidebar ---------- */
 .blog-space-sidebar .widget {
       background: transparent;
