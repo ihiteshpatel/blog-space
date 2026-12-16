@@ -279,6 +279,117 @@ body.bs-menu-open {
       text-decoration: underline;
 }
 
+/* Main layout */
+.blog-space-main {
+      padding-block: 2.5rem;
+      background: var(--bg-lightgrey);
+}
+
+/* ---------- Post card ---------- */
+
+article {
+      background: var(--bg-white);
+}
+
+.blog-space-post-article {
+      padding: 0.938rem;
+      margin-top: 3.125rem;
+}
+
+.entry-header {
+      margin-bottom: 0.938rem;
+}
+
+.entry-title {
+      font-size: 1.75rem;
+      line-height: 1.25;
+      margin-bottom: 0.625rem;
+}
+
+.entry-title,
+.entry-title a {
+      color: var(--navy-blue);
+      text-decoration: none;
+      font-weight: 700;
+}
+
+.entry-title a:hover {
+      color: var(--navy-blue-dark);
+      text-decoration: underline;
+}
+
+.entry-meta {
+      font-size: 0.875rem;
+      color: var(--meta-color);
+      padding-bottom: 0.9375rem;
+      border-bottom: 0.0625rem solid var(--border-color);
+}
+
+.entry-meta a {
+      color: var(--navy-blue);
+      text-decoration: none;
+}
+
+.entry-meta a:hover {
+      text-decoration: underline;
+}
+
+.entry-content {
+      padding-top: 0.9375rem;
+      font-size: 1rem;
+      color: var(--text-color);
+}
+
+.entry-content p {
+      margin-bottom: 0.9375rem;
+}
+
+.entry-content p:last-child {
+      margin-bottom: 0;
+}
+
+/* ---------- Post footer ---------- */
+
+.entry-footer {
+      margin-top: 1.25rem;
+      padding-top: 0.9375rem;
+      border-top: 0.0625rem solid var(--border-color);
+      font-size: 0.875rem;
+      color: var(--meta-color);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.625rem;
+}
+
+.entry-footer a {
+      color: var(--navy-blue);
+      text-decoration: none;
+}
+
+.entry-footer a:hover {
+      text-decoration: underline;
+}
+
+.entry-footer .sep {
+      display: inline-block;
+      width: 0.0625rem;
+      height: 0.875rem;
+      background: var(--border-color);
+}
+
+.post-navigation,
+.posts-navigation {
+      margin: 1.875rem 0;
+}
+
+.post-navigation .nav-links,
+.posts-navigation .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: space-between
+}
+
 /* Responsive */
 @media (max-width: 48rem) {
       .bs-header__inner {
@@ -342,5 +453,19 @@ body.bs-menu-open {
             flex-direction: column;
             align-items: flex-start;
             gap: 0.5rem;
+      }
+
+      .content-wrapper {
+            flex-direction: column;
+      }
+
+      .blog-space-post-article {
+            padding: 1.25rem;
+      }
+
+      .u-flex-basis-3\@mobile-max,
+      .u-flex-basis-7\@mobile-max {
+            flex-basis: 100%;
+            width: 100%
       }
 }
