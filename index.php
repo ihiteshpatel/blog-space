@@ -29,6 +29,9 @@ get_header();
                     }
                 ?>
             </div>
+            <div class="blog-space-sidebar u-flex-basis-3 u-flex-basis-3@mobile-max">
+                <?php get_sidebar(); ?>
+            </div>
         </div>
     </div>
 </main><!-- #main -->
