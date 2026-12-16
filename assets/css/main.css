@@ -285,6 +285,13 @@ body.bs-menu-open {
       background: var(--bg-lightgrey);
 }
 
+.blog-space-sidebar {
+      flex: 0 0 var(--sidebar-width);
+      max-width: var(--sidebar-width);
+      margin-top: 3.125rem;
+      margin-bottom: 1.25rem;
+}
+
 /* ---------- Post card ---------- */
 
 article {
@@ -388,6 +395,47 @@ article {
       display: flex;
       align-items: center;
       justify-content: space-between
+}
+
+/* ---------- Sidebar ---------- */
+.blog-space-sidebar .widget {
+      background: transparent;
+      margin-bottom: 1.25rem;
+}
+
+.blog-space-sidebar h2 {
+      margin-bottom: 0.313rem;
+}
+
+.blog-space-sidebar ul li {
+      list-style: none;
+}
+
+.blog-space-sidebar li {
+      border-bottom: 0.0625rem solid var(--border-color);
+}
+
+.blog-space-sidebar li a {
+      display: block;
+      padding: 0.75rem 0;
+      color: var(--navy-blue);
+      text-decoration: none;
+      font-size: 1rem;
+}
+
+.blog-space-sidebar li a:hover {
+      color: var(--navy-blue-dark);
+      text-decoration: underline;
+}
+
+.blog-space-sidebar .widget_categories li {
+      display: flex;
+      align-items: center;
+      gap: 0.313rem;
+}
+
+.blog-space-sidebar .widget_archive p {
+      margin-bottom: 0.313rem;
 }
 
 /* Responsive */
