@@ -6,6 +6,8 @@
  * 
  * @package blog-space
  */
+
+$template_tags_class = new Template_Tags();
 ?>
 <article id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
     <div class="blog-space-post-article">
@@ -16,8 +18,18 @@
                 } else {
                     the_title( '<h2 class="entry-title"><a href="' . esc_url( get_permalink() ) . '" rel="bookmark">', '</a></h2>');
                 }
+
+                if( 'post' === get_post_type() ) {
+                ?>
+                    <div class="entry-meta">
+                        <?php $template_tags_class->posted_on(); ?>
+                        <?php $template_tags_class->posted_by(); ?>
+                    </div>
+                <?php
+                }
             ?>
-        </header><!-- .entry-header --> 
+        </header><!-- .entry-header -->
+        <?php $template_tags_class->post_thumbnail(); ?>
         <div class="entry-content">
             <?php
                 the_content(
@@ -42,5 +54,8 @@
                     )
                   ?>
         </div><!-- .entry-content -->
+        <footer class="entry-footer">
+            <?php $template_tags_class->entry_footer(); ?>
+        </footer><!-- .entry-footer -->
     </div>
 </article><!-- #post-<?php the_ID(); ?> -->
