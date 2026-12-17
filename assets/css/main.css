@@ -522,6 +522,24 @@ article {
       margin-bottom: 0.313rem;
 }
 
+.archive-content__header {
+      margin-top: 3.125rem;
+}
+
+.search-content__header {
+      margin-top: 3.125rem;
+}
+
+.error-404-page__content .blog-space-post-article {
+      margin-bottom: 3.125rem;
+      background: #fff;
+}
+
+.error-404-page__content .page-content p {
+      margin-top: 0.625rem;
+      margin-bottom: 0.625rem;
+}
+
 /* Responsive */
 @media (max-width: 48rem) {
       .bs-header__inner {
