@@ -25,7 +25,7 @@ get_header();
                         }
                         the_posts_navigation();
                     } else {
-                        echo esc_html__( 'Hello', 'blog-space' );
+                        get_template_part( 'template-parts/content', 'none' );
                     }
                 ?>
             </div>
