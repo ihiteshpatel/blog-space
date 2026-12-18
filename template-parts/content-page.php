@@ -7,7 +7,7 @@
  * @package blog-space
  */
 
-$template_tags_class = new Template_Tags();
+$template_tags_class = new Blogspace_Template_Tags();
 ?>
 <article id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
     <div class="blog-space-post-article">

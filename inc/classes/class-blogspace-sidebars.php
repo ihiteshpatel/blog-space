@@ -8,7 +8,7 @@
 /**
  * Class Sidebars
  */
-class Sidebars {
+class Blogspace_Sidebars {
     /**
      * Construct method.
      */

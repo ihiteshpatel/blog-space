@@ -9,7 +9,7 @@ if( ! defined( 'ABSPATH' ) ) {
  * 
  * This is the central place to hook into WordPress.
  */
-class Blog_Theme {
+class Blogspace_Theme {
     protected static $instance = null;
 	protected $assets;
 	protected $menu;
@@ -95,9 +95,9 @@ class Blog_Theme {
     * @return  void
     */
     private function init_classes() {
-        $this->assets = new Assets();
-		$this->menu = new Blog_Menus();
-		$this->sidebars = new Sidebars();
+        $this->assets = new Blogspace_Assets();
+		$this->menu = new Blogspace_Menus();
+		$this->sidebars = new Blogspace_Sidebars();
     }
 
     /**
