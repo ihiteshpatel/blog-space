@@ -4,7 +4,7 @@
  *
  * @link https://developer.wordpress.org/themes/basics/theme-functions/
  *
- * @package Blog Space
+ * @package blog-space
  */
 
 // Exit if accessed directly.

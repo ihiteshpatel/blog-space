@@ -9,16 +9,127 @@
 
       var toggle = document.querySelector('.menu-toggle');
       var menu = document.querySelector('.blog-space-menu');
+      var navigation = document.querySelector('.main-navigation');
       var header = document.querySelector('.blog-space-header');
 
       /**
        * Toggle the mobile menu open/closed.
        */
-      if (toggle && menu) {
+      if (toggle && menu && navigation) {
+
+            // The toggle button morphs into a close (✕) icon once the menu
+            // is open and stays visible outside the menu panel, so it
+            // doubles as the menu's "close" button for the focus trap.
+            var closeButton = toggle;
+
             toggle.addEventListener('click', function () {
                   var isOpen = menu.classList.toggle('active');
-                  toggle.setAttribute('aria-expanded', isOpen);
-                  document.body.classList.toggle('bs-menu-open', isOpen);
+
+                  navigation.classList.toggle('toggled', isOpen);
+
+                  toggle.setAttribute(
+                        'aria-expanded',
+                        isOpen ? 'true' : 'false'
+                  );
+
+                  toggle.setAttribute(
+                        'aria-label',
+                        isOpen ? 'Close menu' : 'Open menu'
+                  );
+
+                  if (isOpen) {
+                        setTimeout(function () {
+                              closeButton.focus();
+                        }, 100);
+                  } else {
+                        toggle.focus();
+                  }
+            });
+
+            /**
+             * Trap keyboard focus inside the mobile menu. Listening on
+             * `navigation` (rather than just `menu`) is required because
+             * the close button (the toggle) lives outside `.blog-space-menu`
+             * in the DOM.
+             */
+            navigation.addEventListener('keydown', function (event) {
+
+                  if (!menu.classList.contains('active')) {
+                        return;
+                  }
+
+                  if (event.key === 'Escape') {
+                        menu.classList.remove('active');
+                        navigation.classList.remove('toggled');
+
+                        toggle.setAttribute('aria-expanded', 'false');
+                        toggle.setAttribute('aria-label', 'Open menu');
+
+                        document.body.classList.remove('bs-menu-open');
+
+                        toggle.focus();
+
+                        return;
+                  }
+
+                  if (event.key !== 'Tab') {
+                        return;
+                  }
+
+                  var menuFocusableElements = menu.querySelectorAll(
+                        'a[href], button:not([disabled]), input:not([disabled]), ' +
+                        'select:not([disabled]), textarea:not([disabled]), ' +
+                        '[tabindex]:not([tabindex="-1"])'
+                  );
+
+                  if (!menuFocusableElements.length) {
+                        // No focusable items inside the menu; keep focus locked
+                        // on the close button.
+                        event.preventDefault();
+                        closeButton.focus();
+
+                        return;
+                  }
+
+                  var firstElement = menuFocusableElements[0];
+                  var lastElement = menuFocusableElements[menuFocusableElements.length - 1];
+
+                  if (event.shiftKey) {
+
+                        // Shift + Tab on the first element → Close button
+                        if (document.activeElement === firstElement) {
+                              event.preventDefault();
+                              closeButton.focus();
+
+                              return;
+                        }
+
+                        // Shift + Tab from Close button → Last menu item
+                        if (document.activeElement === closeButton) {
+                              event.preventDefault();
+                              lastElement.focus();
+
+                              return;
+                        }
+
+                  } else {
+
+                        // Tab from the last menu item → Close button
+                        if (document.activeElement === lastElement) {
+                              event.preventDefault();
+                              closeButton.focus();
+
+                              return;
+                        }
+
+                        // Tab from Close button → First menu item
+                        if (document.activeElement === closeButton) {
+                              event.preventDefault();
+                              firstElement.focus();
+
+                              return;
+                        }
+                  }
             });
       }
 
