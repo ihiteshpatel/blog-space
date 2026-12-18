@@ -15,16 +15,16 @@ if( ! defined( 'ABSPATH' ) ) {
 /**
  * Define theme constants.
  */
-if( ! defined( 'BLOG_THEME_VERSION' ) ) {
-    define( 'BLOG_THEME_VERSION', '1.0.0' );
+if( ! defined( 'BLOGSPACE_VERSION' ) ) {
+    define( 'BLOGSPACE_VERSION', '1.0.0' );
 }
 
-if( ! defined( 'BLOG_THEME_PATH' ) ) {
-    define( 'BLOG_THEME_PATH', __DIR__ );
+if( ! defined( 'BLOGSPACE_PATH' ) ) {
+    define( 'BLOGSPACE_PATH', __DIR__ );
 }
 
-if( ! defined( 'BLOG_THEME_URL' ) ) {
-    define( 'BLOG_THEME_URL', get_template_directory_uri() );
+if( ! defined( 'BLOGSPACE_URL' ) ) {
+    define( 'BLOGSPACE_URL', get_template_directory_uri() );
 }
 
 add_theme_support( 'widgets' );
@@ -32,10 +32,10 @@ add_theme_support( 'widgets' );
 /**
  * Load theme classes
  */
-require_once BLOG_THEME_PATH . '/inc/classes/Autoloader.php';
+require_once BLOGSPACE_PATH . '/inc/classes/Autoloader.php';
 
 // Register theme autoloader.
 Autoloader::register();
 
 // Initialize the theme.
-Blog_Theme::get_instance();
+Blogspace_Theme::get_instance();

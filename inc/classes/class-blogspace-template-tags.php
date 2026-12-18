@@ -10,7 +10,7 @@
 /**
  * Class Template Tags
  */
-class Template_Tags {
+class Blogspace_Template_Tags {
 
     /**
 	 * Prints HTML with meta information for the current post-date/time.

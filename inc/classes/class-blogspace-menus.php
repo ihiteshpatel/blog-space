@@ -4,7 +4,7 @@ if( ! defined( 'ABSPATH' ) ) {
       exit;
 }
 
-class Blog_Menus {
+class Blogspace_Menus {
       public function __construct() {
             add_action( 'after_setup_theme', array( $this, 'register_menus' ) );
       }

@@ -7,7 +7,7 @@
  *  - WordPress-style file names: `class-theme-class.php`
  *  - Legacy class-name file mapping: `Theme_Class.php`
  * 
- * @package Blog_Space
+ * @package blog-space
  */
 
 // Exit if accessed directly.
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Loads theme classes from the `inc/classes` directory.
  * 
- * @package Blog_Space
+ * @package blog-space
  */
 class Autoloader {
       public static function register() {
@@ -33,8 +33,8 @@ class Autoloader {
             $class_slug = strtolower( str_replace( '_', '-', $class ) );
 
             $candidates = array(
-                  BLOG_THEME_PATH . '/inc/classes/class-' . $class_slug . '.php',
-                  BLOG_THEME_PATH . '/inc/classes/' . $class . '.php'
+                  BLOGSPACE_PATH . '/inc/classes/class-' . $class_slug . '.php',
+                  BLOGSPACE_PATH . '/inc/classes/' . $class . '.php'
             );
 
             foreach( $candidates as $file ) {
