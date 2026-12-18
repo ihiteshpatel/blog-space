@@ -10,10 +10,12 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 A clean and responsive WordPress theme for blogs and content-focused websites.
 
+Blogspace WordPress Theme, Copyright 2026 Hitesh Patel
+Blogspace is distributed under the terms of the GNU GPL.
+
 == Description ==
 
-Blog Space is a lightweight and responsive WordPress theme designed for blogs,
-news websites, magazines, and content-focused websites.
+Blog Space is a lightweight and responsive WordPress theme designed for blogs, news websites, magazines, and content-focused websites.
 
 == Installation ==
 
