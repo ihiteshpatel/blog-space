@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * 
  * @package blog-space
  */
-class Autoloader {
+class Blogspace_Autoloader {
       public static function register() {
             spl_autoload_register( array( __CLASS__, 'autoload' ) );
       }

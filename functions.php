@@ -16,7 +16,7 @@ if( ! defined( 'ABSPATH' ) ) {
  * Define theme constants.
  */
 if( ! defined( 'BLOGSPACE_VERSION' ) ) {
-    define( 'BLOGSPACE_VERSION', '1.0.0' );
+    define( 'BLOGSPACE_VERSION', '1.0.2' );
 }
 
 if( ! defined( 'BLOGSPACE_PATH' ) ) {
@@ -27,15 +27,13 @@ if( ! defined( 'BLOGSPACE_URL' ) ) {
     define( 'BLOGSPACE_URL', get_template_directory_uri() );
 }
 
-add_theme_support( 'widgets' );
-
 /**
  * Load theme classes
  */
-require_once BLOGSPACE_PATH . '/inc/classes/Autoloader.php';
+require_once BLOGSPACE_PATH . '/inc/classes/class-blogspace-autoloader.php';
 
 // Register theme autoloader.
-Autoloader::register();
+Blogspace_Autoloader::register();
 
 // Initialize the theme.
 Blogspace_Theme::get_instance();
