@@ -1,4 +1,9 @@
 <?php
+// Exit if accessed directly.
+if( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
+
 /**
  * Enqueue theme assets
  * 
@@ -34,7 +39,30 @@ class Blogspace_Assets {
       * @since 1.0.0
       */
       public function enqueue_scripts() {
-            wp_enqueue_style( 'blogspace-style', BLOGSPACE_URL . '/assets/css/main.css', array(), BLOGSPACE_VERSION );
-            wp_enqueue_script( 'blogspace-main-script', BLOGSPACE_URL . '/assets/js/main.js', array('jquery'), BLOGSPACE_VERSION, true );
+            // Main theme stylesheet (style.css).
+            wp_enqueue_style( 'blog-space-style', get_stylesheet_uri(), array(), BLOGSPACE_VERSION );
+            
+            // Theme CSS, loaded after style.css.
+            wp_enqueue_style( 'blogspace-main-style', BLOGSPACE_URL . '/assets/css/main.css', array( 'blog-space-style' ), BLOGSPACE_VERSION );
+
+            // Theme JavaScript
+            wp_enqueue_script( 'blogspace-main-script', BLOGSPACE_URL . '/assets/js/main.js', array(), BLOGSPACE_VERSION, true );
+
+            // Translatable strings for the theme JavaScript.
+            wp_add_inline_script(
+            'blogspace-main-script',
+            'var BlogSpaceL10n = ' . wp_json_encode(
+                  array(
+                        'openMenu'  => esc_html__( 'Open menu', 'blog-space' ),
+                        'closeMenu' => esc_html__( 'Close menu', 'blog-space' ),
+                  )
+            ) . ';',
+            'before'
+            );
+
+            // Threaded comment reply script
+            if( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
+                  wp_enqueue_script( 'comment-reply' );
+            }
       }
 }
