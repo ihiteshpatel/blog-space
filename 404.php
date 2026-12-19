@@ -16,7 +16,7 @@ get_header();
                 <section class="error-404 not-found blog-space-post-article">
                     <header class="page-header">
                         <h1 class="page-title">
-                            <?php esc_html_e( 'Oops! That page can&rsquo;t be found.', 'blog-space' ); ?>
+                            <?php esc_html_e( 'Oops! That page can’t be found.', 'blog-space' ); ?>
                         </h1>
                     </header><!-- .page-header -->
                     <div class="page-content">
@@ -48,8 +48,19 @@ get_header();
                     </ul><!-- .widget -->
                 </div>
                 <?php
-                    $archive_content = '<p>' . esc_html__( 'Try looking in the monthly archives.', 'blog-space' ) . '</p>';
-                    the_widget( 'WP_Widget_Archives', 'dropdown=1', "after_title=</h2>$archive_content" ); 
+                    echo '<p>' . esc_html__( 'Try looking in the monthly archives.', 'blog-space' ) . '</p>';
+	                    the_widget(
+ 	                        'WP_Widget_Archives',
+ 		                            array(
+ 		                                'dropdown=1',
+ 		                            ),
+ 		                            array(
+ 		                                'before_widget' => '<div class="widget %s">',
+ 		                                'after_widget'  => '</div>',
+ 		                                'before_title'  => '<h2 class="widget-title">',
+ 		                                'after_title'   => '</h2>',
+ 		                            )
+ 		                ); 
                     the_widget( 'WP_Widget_Tag_Cloud' );
                 ?>
             </div>
