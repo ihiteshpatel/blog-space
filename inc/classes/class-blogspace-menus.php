@@ -12,8 +12,8 @@ class Blogspace_Menus {
       public function register_menus() {
             register_nav_menus(
                   array(
-                        'primary' => __( 'Primary Menu', 'blog-space' ),
-                        'footer' => __( 'Footer Menu', 'blog-space' )
+                        'primary' => esc_html__( 'Primary Menu', 'blog-space' ),
+                        'footer' => esc_html__( 'Footer Menu', 'blog-space' )
                   )
             );
       }
