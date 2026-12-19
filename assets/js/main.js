@@ -12,6 +12,12 @@
       var navigation = document.querySelector('.main-navigation');
       var header = document.querySelector('.blog-space-header');
 
+      // Translatable strings are passed from PHP (see class-blogspace-assets.php).
+      var l10n = window.BlogSpaceL10n || {
+            openMenu: 'Open menu',
+            closeMenu: 'Close menu'
+      };
+
       /**
        * Toggle the mobile menu open/closed.
        */
@@ -34,7 +40,7 @@
 
                   toggle.setAttribute(
                         'aria-label',
-                        isOpen ? 'Close menu' : 'Open menu'
+                        isOpen ? l10n.closeMenu : l10n.openMenu
                   );
 
                   if (isOpen) {
@@ -63,7 +69,7 @@
                         navigation.classList.remove('toggled');
 
                         toggle.setAttribute('aria-expanded', 'false');
-                        toggle.setAttribute('aria-label', 'Open menu');
+                        toggle.setAttribute('aria-label', l10n.openMenu);
 
                         document.body.classList.remove('bs-menu-open');
 
@@ -140,7 +146,7 @@
       if (menu) {
             var parentItems = menu.querySelectorAll('.menu-item-has-children > a');
 
-            parentItems.forEach(function (link) {
+            Array.prototype.forEach.call(parentItems, function (link) {
                   link.addEventListener('click', function (event) {
                         if (window.innerWidth >= 768) {
                               return;
@@ -164,7 +170,8 @@
       */
       if (header) {
             window.addEventListener('scroll', function () {
-                  if (window.scrollY >= 67) {
+                  var scrollTop = window.pageYOffset !== undefined ? window.pageYOffset : document.documentElement.scrollTop;
+                  if (scrollTop >= 67) {
                         header.classList.add('is-sticky');
                   } else {
                         header.classList.remove('is-sticky');
