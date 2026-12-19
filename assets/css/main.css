@@ -574,6 +574,15 @@ article {
             display: block;
       }
 
+      /* Fallback for browsers without :has() support; the .toggled class is set by main.js. */
+      .main-navigation.toggled .menu-icon-open {
+            display: none;
+      }
+
+      .main-navigation.toggled .menu-icon-close {
+            display: block;
+      }
+
       .blog-space-menu {
             display: block;
             position: fixed;
@@ -638,4 +647,89 @@ article {
             flex-basis: 100%;
             width: 100%
       }
+}
+
+/* Accessibility */
+.screen-reader-text {
+      border: 0;
+      clip: rect(1px, 1px, 1px, 1px);
+      clip-path: inset(50%);
+      height: 1px;
+      margin: -1px;
+      overflow: hidden;
+      padding: 0;
+      position: absolute !important;
+      width: 1px;
+      word-wrap: normal !important;
+}
+
+.screen-reader-text:focus,
+.skip-link:focus {
+      background-color: #f1f1f1;
+      border-radius: 3px;
+      box-shadow: 0 0 2px 2px rgba(0, 0, 0, 0.6);
+      clip: auto !important;
+      clip-path: none;
+      color: #21759b;
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 700;
+      height: auto;
+      left: 0.3125rem;
+      line-height: normal;
+      padding: 0.9375rem 1.4375rem 0.875rem;
+      text-decoration: none;
+      top: 0.3125rem;
+      width: auto;
+      z-index: 100000;
+}
+
+/* WordPress core alignment classes */
+.alignleft {
+      float: left;
+      margin: 0.3125rem 1.5rem 1rem 0;
+}
+
+.alignright {
+      float: right;
+      margin: 0.3125rem 0 1rem 1.5rem;
+}
+
+.aligncenter {
+      clear: both;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+}
+
+/* Captions */
+.wp-caption {
+      max-width: 100%;
+      margin-bottom: 1.5rem;
+}
+
+.wp-caption img[class*="wp-image-"] {
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+}
+
+.wp-caption-text,
+.wp-caption .wp-caption-text,
+.gallery-caption {
+      color: var(--meta-color);
+      font-size: 0.875rem;
+      margin: 0.5rem 0 0;
+      text-align: center;
+}
+
+/* Sticky posts and comments by the post author */
+.sticky {
+      position: relative;
+      box-shadow: inset 0.25rem 0 0 var(--navy-blue);
+}
+
+.bypostauthor>.comment-body .fn,
+.bypostauthor>.comment-body .comment-author .fn {
+      font-weight: 700;
 }
