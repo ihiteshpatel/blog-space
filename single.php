@@ -19,7 +19,9 @@ get_header();
                         get_template_part( 'template-parts/content', get_post_type() );
                         the_post_navigation(
                             array(
+                                /* translators: %title: post title */
                                 'prev_text' => '<span class="nav-subtitle">' . esc_html__( 'Previous: ', 'blog-space' ) . '</span><span class="nav-title">%title</span>',
+                                /* translators: %title: post title */
                                 'next_text' => '<span class="nav-subtitle">' . esc_html__( 'Next: ', 'blog-space' ) . '</span><span class="nav-title">%title</span>',
                             )
                         );
